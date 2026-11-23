@@ -1,0 +1,116 @@
+// Sample food donations data for FoodSaver platform demonstration.
+// NOTE: These listings are illustrative sample data for demonstration purposes.
+
+export const SAMPLE_DONATIONS = [
+  {
+    id: 'fs-101',
+    title: 'Artisan Sourdough & Multigrain Loaves',
+    category: 'Bakery',
+    donorName: 'Golden Crust Artisan Bakery',
+    donorType: 'Bakery',
+    location: '142 Market Street, Downtown',
+    distance: '0.4 miles away',
+    quantity: '18 loaves (~36 servings)',
+    pickupWindow: 'Today, 5:00 PM – 7:30 PM',
+    status: 'Available',
+    expiresIn: '2 hours left',
+    dietary: ['Vegetarian', 'Nut-Free'],
+    description: 'Freshly baked today at 5:00 AM. Unsold surplus from our evening bake, packed in food-grade bakery bags ready for immediate pickup.',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80',
+    isSample: true
+  },
+  {
+    id: 'fs-102',
+    title: 'Fresh Organic Greens & Root Veggie Crates',
+    category: 'Produce',
+    donorName: 'GreenFields Urban Farmers Market',
+    donorType: 'Grocery / Market',
+    location: '88 Broad Avenue, Riverside',
+    distance: '1.1 miles away',
+    quantity: '6 crates (~45 lbs)',
+    pickupWindow: 'Today, 4:30 PM – 8:00 PM',
+    status: 'Available',
+    expiresIn: '3.5 hours left',
+    dietary: ['Vegan', 'Gluten-Free', 'Organic'],
+    description: 'Crisp romaine lettuce, baby spinach, organic carrots, and bell peppers. Harvested yesterday, perfectly fresh and nutritious.',
+    image: 'https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=700&q=80',
+    isSample: true
+  },
+  {
+    id: 'fs-103',
+    title: 'Gourmet Catering Boxed Hot Entrees',
+    category: 'Event Catering',
+    donorName: 'Metropolis Corporate Events',
+    donorType: 'Event Organiser',
+    location: '500 Tech Plaza, Center Hall',
+    distance: '0.8 miles away',
+    quantity: '32 individual hot meals',
+    pickupWindow: 'Today, 6:00 PM – 7:30 PM',
+    status: 'Available',
+    expiresIn: '1.5 hours left',
+    dietary: ['Halal Options', 'Nut-Free'],
+    description: 'Surplus untouched catered meals from an afternoon symposium: roasted Mediterranean chicken & herb quinoa, plus 12 vegan curry bowls in sealed thermo-containers.',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80',
+    isSample: true
+  },
+  {
+    id: 'fs-104',
+    title: 'Pasteurized Greek Yogurt & Oat Milk Cartons',
+    category: 'Dairy & Pantry',
+    donorName: 'Fairhaven Organic Grocers',
+    donorType: 'Supermarket',
+    location: '310 West Pine St, Westside',
+    distance: '1.6 miles away',
+    quantity: '24 tubs & 16 cartons',
+    pickupWindow: 'Tomorrow, 9:00 AM – 11:30 AM',
+    status: 'Available',
+    expiresIn: 'Tomorrow morning',
+    dietary: ['Vegetarian', 'Dairy & Vegan'],
+    description: 'Chilled dairy items approaching sell-by date (3 days buffer). Maintained in uninterrupted cold-chain refrigeration.',
+    image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80',
+    isSample: true
+  },
+  {
+    id: 'fs-105',
+    title: 'Italian Wood-Fired Focaccia & Flatbreads',
+    category: 'Bakery',
+    donorName: 'Bella Tavola Trattoria',
+    donorType: 'Restaurant',
+    location: '72 Little Italy Way',
+    distance: '0.7 miles away',
+    quantity: '12 large trays',
+    pickupWindow: 'Today, 9:30 PM – 10:30 PM',
+    status: 'Available',
+    expiresIn: 'Tonight after closing',
+    dietary: ['Vegetarian'],
+    description: 'Rosemary sea salt and roasted cherry tomato focaccia baked fresh for dinner service. Perfect for shelter dinner or community pantry distribution.',
+    image: 'https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=700&q=80',
+    isSample: true
+  },
+  {
+    id: 'fs-106',
+    title: 'Surplus Fresh Fruit Baskets (Apples, Oranges, Bananas)',
+    category: 'Produce',
+    donorName: 'Harbor Hotel & Conference Hub',
+    donorType: 'Hotel / Hospitality',
+    location: '22 Harbor View Drive',
+    distance: '1.9 miles away',
+    quantity: '8 fruit baskets (~50 lbs)',
+    pickupWindow: 'Today, 5:00 PM – 9:00 PM',
+    status: 'Available',
+    expiresIn: '4 hours left',
+    dietary: ['Vegan', 'Gluten-Free'],
+    description: 'Fresh display and breakfast fruits from morning hotel service. Untouched, ripe, and packed in ventilated crates.',
+    image: 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=700&q=80',
+    isSample: true
+  }
+];
+
+export const CATEGORIES = [
+  'All Items',
+  'Prepared Meals',
+  'Bakery',
+  'Produce',
+  'Dairy & Pantry',
+  'Event Catering'
+];

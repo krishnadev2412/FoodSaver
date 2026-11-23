@@ -1,0 +1,145 @@
+/* ==========================================================================
+   FoodSaver Design Tokens & Core Baseline
+   Palette: Green, White & Light Cream
+   ========================================================================== */
+
+:root {
+  /* Brand Greens */
+  --color-primary: #15803d;         /* Forest emerald */
+  --color-primary-hover: #166534;   /* Deep emerald */
+  --color-primary-light: #22c55e;   /* Vibrant leaf green */
+  --color-primary-subtle: #f0fdf4;  /* Very soft mint tint */
+  --color-primary-border: #bbf7d0;  /* Mint card border */
+  --color-primary-glow: rgba(34, 197, 94, 0.25);
+
+  /* Light Cream Palette & Warm Neutrals */
+  --color-cream-bg: #fbf9f4;        /* Primary page background */
+  --color-cream-surface: #f6f3eb;   /* Light cream card surface */
+  --color-cream-alt: #f1ede1;       /* Contrasting cream panel */
+  --color-cream-border: #e6dfcf;    /* Warm subtle border */
+
+  /* Pure White & Neutral Surfaces */
+  --color-white: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-hover: #fcfcfb;
+  --color-border: #e5e7eb;
+  --color-border-subtle: #f1f2f4;
+
+  /* Typography Colors */
+  --color-text-main: #0f172a;       /* Deep slate heading & high contrast */
+  --color-text-body: #334155;       /* Primary readable body slate */
+  --color-text-muted: #64748b;      /* Secondary metadata text */
+  --color-text-light: #94a3b8;      /* Disabled / subtle text */
+
+  /* Accents & Status */
+  --color-accent-amber: #d97706;
+  --color-amber-bg: #fef3c7;
+  --color-accent-blue: #0284c7;
+  --color-blue-bg: #e0f2fe;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 81, 50, 0.1), 0 8px 10px -6px rgba(15, 81, 50, 0.04);
+  --shadow-card-hover: 0 14px 28px -5px rgba(21, 128, 61, 0.14), 0 6px 12px -3px rgba(0, 0, 0, 0.04);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --max-width: 1200px;
+}
+
+/* Global Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-body);
+  background-color: var(--color-cream-bg);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-text-main);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+p {
+  color: var(--color-text-body);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Section Container Utilities */
+.section-container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  .section-container {
+    padding: 0 16px;
+  }
+}
