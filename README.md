@@ -1,16 +1,27 @@
-# React + Vite
+# Project AquaGrid — Smart Water Management & Conservation Platform for Jabalpur
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AquaGrid is a full-stack civic water intelligence web application built for **Jabalpur, Madhya Pradesh**, covering supply monitoring, household water-usage analysis, leakage reporting with AI-assisted photo triage, hotspot intelligence, rainwater harvesting planning, a bilingual (English/Hindi) Gemini AI Water Assistant, and a protected Coordinator Operations Portal.
 
-Currently, two official plugins are available:
+## Data Honesty & Provenance
+- **Demonstration Data:** Initial locality schedules, tank indices, and 4 seed reports (`AQG-JBP-1001` – `1004`) are explicitly tagged as **Demonstration Data**. AquaGrid does not claim live integration with Jabalpur Municipal Corporation (JMC) SCADA or IMD sensors.
+- **Citizen-Reported / User-Logged Data:** Submitted reports, usage logs, alert subscriptions, and community feedback are persisted separately via server-side API routes.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local Development Setup
+1. Copy `.env.example` to `.env.local`:
+   - `GEMINI_API_KEY` — Server-side Google Gemini API key (never prefixed with `VITE_` or `NEXT_PUBLIC_`).
+   - `GEMINI_MODEL` — Defaults to `gemini-3.5-flash-lite`.
+   - `COORDINATOR_ACCESS_CODE` — Server-verified passcode for the Coordinator Portal.
+   - `SESSION_SECRET` — Random 32+ char HMAC secret for `HttpOnly` coordinator cookies.
+2. Install dependencies and run dev server (serves both React frontend and `/api/*` routes):
+   ```bash
+   npm install
+   npm run dev
+   ```
+3. Build for production:
+   ```bash
+   npm run build
+   ```
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Vercel Deployment Notes
+- Serverless API routes live in `api/` and are configured via `vercel.json`.
+- For durable persistence across serverless cold starts on Vercel, connect an Upstash Redis / Vercel KV store and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` in Vercel Project Environment Variables. Without those variables, serverless instances fall back to `/tmp/aquagrid-store.json` (ephemeral across cold starts).

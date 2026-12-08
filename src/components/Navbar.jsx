@@ -1,143 +1,182 @@
-import { useState, useEffect } from 'react';
-import { LogoIcon } from './Icons';
+import { useState } from 'react';
+import { Menu, ShieldCheck, X } from 'lucide-react';
 
-export const Navbar = ({ onOpenDonate, onFindFoodClick }) => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export function AquaGridLogo({ animated = true }) {
+  return (
+    <svg
+      width="36"
+      height="36"
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect width="40" height="40" rx="10" fill="#0B2545" />
+      <path
+        d="M20 7C20 7 11 16.4 11 22.8C11 27.9 15 32 20 32C25 32 29 27.9 29 22.8C29 16.4 20 7 20 7Z"
+        stroke="#2DD4BF"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+        className={animated ? 'logo-trace-path' : undefined}
+      />
+      <path
+        d="M14.5 23.5C16.2 22 18.1 22 20 23.5C21.9 25 23.8 25 25.5 23.5"
+        stroke="#F7F5F0"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <circle cx="20" cy="17.5" r="1.6" fill="#2DD4BF" />
+    </svg>
+  );
+}
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+export function Navbar({
+  t,
+  language,
+  onLanguageChange,
+  mode,
+  onModeChange,
+  onJumpSection,
+}) {
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const scrollToSection = (id) => {
-    setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const citizenLinks = [
+    { id: 'supply', label: t.nav.supply },
+    { id: 'usage', label: t.nav.usage },
+    { id: 'report', label: t.nav.report },
+    { id: 'hotspots', label: t.nav.hotspots },
+    { id: 'rainwater', label: t.nav.rainwater },
+    { id: 'assistant', label: t.nav.assistant },
+  ];
+
+  const handleLinkClick = (id) => {
+    setMobileOpen(false);
+    if (mode !== 'citizen') {
+      onModeChange('citizen');
+      setTimeout(() => onJumpSection(id), 80);
+    } else {
+      onJumpSection(id);
     }
   };
 
   return (
-    <header className={`navbar-header ${scrolled ? 'navbar-scrolled' : ''}`}>
-      <div className="navbar-container">
-        {/* Brand Logo */}
-        <a href="#top" className="navbar-brand" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-          <LogoIcon className="brand-icon" />
-          <div className="brand-text-group">
-            <span className="brand-name">FoodSaver</span>
-            <span className="brand-tag">SURPLUS RESCUE</span>
-          </div>
-        </a>
+    <>
+      <a className="skip-link" href="#main-content">
+        {t.skipToContent}
+      </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="navbar-nav desktop-nav">
-          <button type="button" className="nav-link" onClick={() => scrollToSection('how-it-works')}>
-            How It Works
-          </button>
-          <button type="button" className="nav-link" onClick={() => scrollToSection('available-donations')}>
-            Available Food
-          </button>
-          <button type="button" className="nav-link" onClick={() => scrollToSection('impact-section')}>
-            Impact
-          </button>
-          <button type="button" className="nav-link" onClick={() => scrollToSection('mission-section')}>
-            About
-          </button>
-          <button type="button" className="nav-link" onClick={() => scrollToSection('safety-section')}>
-            Safety
-          </button>
-        </nav>
-
-        {/* Action Buttons */}
-        <div className="navbar-actions desktop-actions">
-          <button 
-            type="button" 
-            className="btn btn-secondary-outline"
-            onClick={onFindFoodClick}
-          >
-            Find Food
-          </button>
-          <button 
-            type="button" 
-            className="btn btn-primary"
-            onClick={onOpenDonate}
-          >
-            <span className="btn-icon">＋</span> Donate Food
-          </button>
+      <div className="truth-banner" role="note">
+        <div className="container truth-banner-inner">
+          <span>{t.truthStrip}</span>
         </div>
-
-        {/* Mobile Menu Toggle Button */}
-        <button 
-          type="button" 
-          className="mobile-toggle-btn"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-        >
-          <span className={`hamburger-bar ${mobileMenuOpen ? 'bar-open-top' : ''}`}></span>
-          <span className={`hamburger-bar ${mobileMenuOpen ? 'bar-open-mid' : ''}`}></span>
-          <span className={`hamburger-bar ${mobileMenuOpen ? 'bar-open-bot' : ''}`}></span>
-        </button>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="mobile-drawer-backdrop" onClick={() => setMobileMenuOpen(false)}>
-          <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="mobile-drawer-header">
-              <div className="navbar-brand">
-                <LogoIcon className="brand-icon" />
-                <span className="brand-name">FoodSaver</span>
-              </div>
-              <button 
-                type="button" 
-                className="close-drawer-btn" 
-                onClick={() => setMobileMenuOpen(false)}
+      <header className="site-header">
+        <div className="container header-inner">
+          <a
+            href="#top"
+            className="brand-link"
+            onClick={(e) => {
+              e.preventDefault();
+              onModeChange('citizen');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
+            <AquaGridLogo animated />
+            <span className="brand-wordmark">
+              <span className="brand-name">{t.brandName}</span>
+              <span className="brand-sub">{t.brandSub}</span>
+            </span>
+          </a>
+
+          <nav className="desktop-nav" aria-label="Primary navigation">
+            {citizenLinks.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="nav-item-btn"
+                onClick={() => handleLinkClick(item.id)}
               >
-                ✕
+                {item.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={`nav-item-btn ${mode === 'coordinator' ? 'active' : ''}`}
+              onClick={() => {
+                setMobileOpen(false);
+                onModeChange(mode === 'coordinator' ? 'citizen' : 'coordinator');
+              }}
+            >
+              <ShieldCheck
+                size={15}
+                style={{ verticalAlign: 'text-bottom', marginRight: 5 }}
+                aria-hidden="true"
+              />
+              {t.nav.coordinator}
+            </button>
+          </nav>
+
+          <div className="header-actions">
+            <div className="lang-switch" role="group" aria-label="Language switch">
+              <button
+                type="button"
+                className={`lang-btn ${language === 'en' ? 'active' : ''}`}
+                onClick={() => onLanguageChange('en')}
+                aria-pressed={language === 'en'}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                className={`lang-btn ${language === 'hi' ? 'active' : ''}`}
+                onClick={() => onLanguageChange('hi')}
+                aria-pressed={language === 'hi'}
+              >
+                हिं
               </button>
             </div>
 
-            <div className="mobile-drawer-links">
-              <button type="button" className="mobile-nav-link" onClick={() => scrollToSection('how-it-works')}>
-                How It Works
-              </button>
-              <button type="button" className="mobile-nav-link" onClick={() => scrollToSection('available-donations')}>
-                Available Food
-              </button>
-              <button type="button" className="mobile-nav-link" onClick={() => scrollToSection('impact-section')}>
-                Impact & Facts
-              </button>
-              <button type="button" className="mobile-nav-link" onClick={() => scrollToSection('mission-section')}>
-                Our Mission
-              </button>
-              <button type="button" className="mobile-nav-link" onClick={() => scrollToSection('safety-section')}>
-                Food Safety Guidelines
-              </button>
-            </div>
-
-            <div className="mobile-drawer-actions">
-              <button 
-                type="button" 
-                className="btn btn-primary full-width"
-                onClick={() => { setMobileMenuOpen(false); onOpenDonate(); }}
-              >
-                Donate Food
-              </button>
-              <button 
-                type="button" 
-                className="btn btn-secondary-outline full-width"
-                onClick={() => { setMobileMenuOpen(false); onFindFoodClick(); }}
-              >
-                Find Food
-              </button>
-            </div>
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
-      )}
-    </header>
+
+        <div className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}>
+          <div className="mobile-nav-grid">
+            {citizenLinks.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => handleLinkClick(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={`btn btn-sm ${
+                mode === 'coordinator' ? 'btn-primary' : 'btn-teal'
+              }`}
+              style={{ gridColumn: '1 / -1' }}
+              onClick={() => {
+                setMobileOpen(false);
+                onModeChange(mode === 'coordinator' ? 'citizen' : 'coordinator');
+              }}
+            >
+              <ShieldCheck size={16} aria-hidden="true" />
+              {t.nav.coordinator}
+            </button>
+          </div>
+        </div>
+      </header>
+    </>
   );
-};
+}
